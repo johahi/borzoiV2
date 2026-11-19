@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "borzoiv2"
+version = "0.1.0"
+description = "BorzoiV2: Borzoi-style sequence-to-function models (distilled student and teachers), GRCh38 + 12 species heads"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",
+    "einops",
+    "numpy",
+    "polars>=1.0",
+    "safetensors",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+examples = ["pyfaidx"]
+
+[tool.setuptools]
+packages = ["borzoiv2"]
+
+[project.urls]
+Homepage = "https://github.com/johahi/borzoiV2"
+Weights = "https://huggingface.co/johahi/borzoiV2-distilled"

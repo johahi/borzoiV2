@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+*.safetensors
+*.fa
+*.fa.fai
+*.gtf.gz
