@@ -389,9 +389,23 @@ class BorzoiV2(nn.Module):
             }
         self._meta_dev = {}
 
-    def head_tracks(self, head: str = "human") -> pl.DataFrame:
-        """The track table of one head; its `index` column indexes that head's output."""
-        return self.tracks.filter(pl.col("head") == head)
+    def trained_track_mask(self, head: str = "human") -> torch.Tensor:
+        """Boolean mask over `head` rows whose weights moved beyond PyTorch's Kaiming-uniform Conv1d init."""
+        conv = self.output_head(head)
+        k = conv.weight.shape[1] ** -0.5
+        w = conv.weight.detach().float().abs().amax(dim=(1, 2))
+        b = conv.bias.detach().float().abs()
+        return (w > k) | (b > k)
+
+    def head_tracks(self, head: str = "human", trained_only: bool = False) -> pl.DataFrame:
+        """The track table of one head; its `index` column indexes that head's output.
+
+        Pass `trained_only=True` to exclude head rows left at untrained Kaiming-uniform init.
+        """
+        t = self.tracks.filter(pl.col("head") == head)
+        if trained_only:
+            t = t.filter(pl.Series(self.trained_track_mask(head).cpu().tolist()))
+        return t
 
     def _m(self, head, name, device, idx=None):
         key = (head, name, device)

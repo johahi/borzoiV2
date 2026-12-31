@@ -154,6 +154,7 @@ each track with its own formula. The two differ only for RNA tracks with `squash
   effects, fp16 with batch size 1 is more precise. Other precisions and CPU use PyTorch's default attention kernels
   and are untested.
 - There is no cell-type input: each biosample is a separate output track.
+- **Untrained human head rows in the initial HF release.** In `borzoiV2-distilled` and `borzoiV2-teacher-replicate-0`, all 2,449 legacy `track_set == "borzoi"` human rows (`0..2448`) and 42 of 43 `v2_atac_catlas` `humanbrain/subclass:*` rows (`4017..4059`, all except `OPC`) remain at untrained Kaiming-uniform initialization. Use `model.head_tracks("human", trained_only=True)` (1,825 rows) when selecting human tracks by assay or biosample.
 
 ## Citation and acknowledgements
 
